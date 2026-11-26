@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Avalie sua experiência com a LED OUTDOOR.">
+
+    <title>Avalie sua experiência | LED OUTDOOR</title>
+
+    <link rel="icon" href="img/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- Fundo com identidade visual -->
+<div class="background-logo" aria-hidden="true"></div>
+<div class="led-background" aria-hidden="true"></div>
+<div class="background-glow" aria-hidden="true"></div>
+
+<main class="container">
+
+    <!-- Formulário de avaliação -->
+    <section class="feedback-card" id="feedbackCard">
+
+        <header class="header">
+
+            <img src="img/logo.png"
+                 alt="LED OUTDOOR"
+                 class="logo">
+
+            <span class="badge">
+                    <span class="status-led"></span>
+                    FEEDBACK
+                </span>
+
+            <h1>Como foi sua experiência?</h1>
+
+            <p>
+                Sua opinião é essencial para continuarmos
+                evoluindo e oferecendo o melhor atendimento.
+            </p>
+
+        </header>
+
+        <form id="feedbackForm">
+
+            <!-- Seleção do vendedor -->
+            <div class="form-group">
+
+                <label for="vendedor">
+                    Quem você deseja avaliar?
+                </label>
+
+                <select id="vendedor" name="vendedor" required>
+
+                    <option value="" disabled selected>
+                        Selecione uma opção
+                    </option>
+
+                    <option value="empresa">
+                        Avaliar a empresa como um todo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Avaliação por estrelas -->
+            <fieldset class="form-group rating-group">
+
+                <legend>
+                    Como você avalia o atendimento?
+                </legend>
+
+                <div class="stars" id="stars">
+
+                    <button type="button" class="star"
+                            data-value="1" aria-label="1 estrela"
+                            aria-pressed="false">★</button>
+
+                    <button type="button" class="star"
+                            data-value="2" aria-label="2 estrelas"
+                            aria-pressed="false">★</button>
+
+                    <button type="button" class="star"
+                            data-value="3" aria-label="3 estrelas"
+                            aria-pressed="false">★</button>
+
+                    <button type="button" class="star"
+                            data-value="4" aria-label="4 estrelas"
+                            aria-pressed="false">★</button>
+
+                    <button type="button" class="star"
+                            data-value="5" aria-label="5 estrelas"
+                            aria-pressed="false">★</button>
+
+                </div>
+
+                <p class="rating-text" id="ratingText"
+                   aria-live="polite">
+                    Selecione sua avaliação
+                </p>
+
+                <button type="button"
+                        class="zero-rating"
+                        id="zeroRating"
+                        aria-pressed="false">
+                    Avaliar com 0 estrelas
+                </button>
+
+            </fieldset>
+
+            <!-- Comentários -->
+            <div class="form-group">
+
+                <label for="comentario">
+                    Conte-nos mais sobre sua experiência
+                    <span class="optional">(Opcional)</span>
+                </label>
+
+                <textarea
+                        id="comentario"
+                        name="comentario"
+                        maxlength="2000"
+                        rows="5"
+                        placeholder="Deixe aqui seus elogios, sugestões ou críticas..."></textarea>
+
+                <div class="character-counter">
+                    <span id="charCount">0</span>/2000
+                </div>
+
+            </div>
+
+            <!-- Mensagens de erro -->
+            <p id="errorMessage"
+               class="error-message"
+               role="alert"
+               hidden></p>
+
+            <!-- Enviar avaliação -->
+            <button type="submit"
+                    class="submit-button"
+                    id="submitButton">
+
+                    <span id="buttonText">
+                        Enviar avaliação
+                    </span>
+
+                <span class="button-arrow">→</span>
+
+            </button>
+
+            <p class="privacy-text">
+                Sua avaliação é anônima.
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- Tela de confirmação -->
+    <section class="success-card"
+             id="successCard"
+             aria-live="polite"
+             hidden>
+
+        <div class="success-icon">✓</div>
+
+        <h1>Obrigado pela sua avaliação!</h1>
+
+        <p>
+            Sua opinião nos ajuda a iluminar
+            novas possibilidades.
+        </p>
+
+        <img src="img/logo.png"
+             alt="LED OUTDOOR"
+             class="success-logo">
+
+        <div class="particles"
+             id="particles"
+             aria-hidden="true"></div>
+
+    </section>
+
+    <footer>
+        LED OUTDOOR — Tecnologia que ilumina.
+    </footer>
+
+</main>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

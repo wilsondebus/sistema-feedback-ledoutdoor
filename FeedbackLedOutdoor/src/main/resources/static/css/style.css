@@ -1,0 +1,802 @@
+/* ==========================================
+   LED OUTDOOR - FEEDBACK
+   ========================================== */
+
+:root {
+    --primary: #1982e4;
+    --primary-light: #4caaff;
+    --primary-dark: #0055a5;
+    --background: #000000;
+    --white: #ffffff;
+    --text-secondary: #9ca3af;
+    --border: rgba(255, 255, 255, 0.12);
+    --error: #ff5252;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* ==========================================
+   BACKGROUND
+   ========================================== */
+
+.background-logo {
+    position: fixed;
+    inset: 0;
+    background-image: url('../img/logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 90%;
+    opacity: 0.055;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Pixels simulando um painel de LED */
+
+.led-background {
+    position: fixed;
+    inset: 0;
+
+    background-image: radial-gradient(
+            circle,
+            rgba(25, 130, 228, 0.22) 1px,
+            transparent 1.5px
+    );
+
+    background-size: 24px 24px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+
+    animation: ledPulse 6s ease-in-out infinite;
+}
+
+/* Iluminação azul ambiente */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+
+    background:
+            radial-gradient(
+                    ellipse at 10% 10%,
+                    rgba(25, 130, 228, 0.13),
+                    transparent 40%
+            ),
+            radial-gradient(
+                    ellipse at 90% 90%,
+                    rgba(25, 130, 228, 0.10),
+                    transparent 40%
+            );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes ledPulse {
+    0%, 100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ==========================================
+   CONTAINER
+   ========================================== */
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================
+   CARD PRINCIPAL
+   ========================================== */
+
+.feedback-card,
+.success-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 520px;
+    padding: 38px;
+
+    background: rgba(12, 14, 19, 0.85);
+
+    border: 1px solid rgba(25, 130, 228, 0.25);
+    border-radius: 24px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+            0 0 40px rgba(25, 130, 228, 0.06),
+            0 20px 60px rgba(0, 0, 0, 0.5);
+
+    animation: cardEntrance 0.7s ease-out;
+}
+
+/* Linha de LED no topo */
+
+.feedback-card::before,
+.success-card::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 2px;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            var(--primary),
+            var(--primary-light),
+            transparent
+    );
+
+    box-shadow: 0 0 15px var(--primary);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+
+.header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo {
+    display: block;
+    width: 210px;
+    max-width: 80%;
+    height: auto;
+    margin: 0 auto 25px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 12px;
+    margin-bottom: 18px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    color: var(--primary-light);
+    background: rgba(25, 130, 228, 0.08);
+
+    border: 1px solid rgba(25, 130, 228, 0.2);
+    border-radius: 30px;
+}
+
+.status-led {
+    width: 6px;
+    height: 6px;
+
+    background: var(--primary-light);
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px var(--primary-light);
+
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.header h1,
+.success-card h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+}
+
+.header p,
+.success-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* ==========================================
+   FORMULÁRIO
+   ========================================== */
+
+.form-group {
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+label,
+legend {
+    display: block;
+    margin-bottom: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+fieldset {
+    border: none;
+}
+
+select,
+textarea {
+    width: 100%;
+
+    color: var(--white);
+    background: #11141a;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    outline: none;
+
+    transition:
+            border-color 0.25s,
+            box-shadow 0.25s;
+}
+
+select {
+    min-height: 50px;
+    padding: 14px;
+    cursor: pointer;
+    color-scheme: dark;
+}
+
+select option {
+    color: white;
+    background: #11141a;
+}
+
+textarea {
+    min-height: 125px;
+    padding: 15px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+textarea::placeholder {
+    color: #747b87;
+}
+
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+            0 0 0 3px rgba(25, 130, 228, 0.12),
+            0 0 15px rgba(25, 130, 228, 0.08);
+}
+
+.optional {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* ==========================================
+   ESTRELAS
+   ========================================== */
+
+.rating-group {
+    text-align: center;
+
+    padding: 20px 10px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.rating-group legend {
+    padding: 0 8px;
+    margin-bottom: 0;
+}
+
+.stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.star {
+    position: relative;
+
+    font-size: 43px;
+    line-height: 1;
+
+    padding: 5px;
+
+    color: #343943;
+    background: transparent;
+
+    border: none;
+    cursor: pointer;
+
+    transition:
+            color 0.2s,
+            transform 0.2s,
+            text-shadow 0.2s;
+}
+
+/* Estrela iluminada */
+
+.star.active,
+.star.preview {
+    color: var(--primary-light);
+
+    text-shadow:
+            0 0 8px rgba(25, 130, 228, 0.8),
+            0 0 20px rgba(25, 130, 228, 0.5);
+}
+
+@media (hover: hover) {
+    .star:hover {
+        transform: scale(1.18);
+    }
+}
+
+.star:active {
+    transform: scale(0.9);
+}
+
+.star.pop {
+    animation: starPop 0.35s ease-out;
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.rating-text {
+    min-height: 22px;
+    margin-top: 12px;
+
+    color: var(--primary-light);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.zero-rating {
+    margin-top: 10px;
+    padding: 6px 10px;
+
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.zero-rating:hover,
+.zero-rating.active {
+    color: var(--white);
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================
+   CONTADOR DE CARACTERES
+   ========================================== */
+
+.character-counter {
+    text-align: right;
+    margin-top: 6px;
+
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ==========================================
+   BOTÃO DE ENVIO
+   ========================================== */
+
+.submit-button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 16px;
+
+    color: white;
+
+    background: linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+    );
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    box-shadow: 0 5px 25px rgba(25, 130, 228, 0.2);
+
+    transition:
+            transform 0.2s,
+            box-shadow 0.2s;
+}
+
+.submit-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 30px rgba(25, 130, 228, 0.4);
+}
+
+.submit-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Efeito de luz passando pelo botão */
+
+.submit-button::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: -100%;
+
+    width: 50%;
+    height: 100%;
+
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.6s;
+}
+
+.submit-button:hover:not(:disabled)::before {
+    left: 150%;
+}
+
+.button-arrow {
+    font-size: 20px;
+    transition: transform 0.25s;
+}
+
+.submit-button:hover:not(:disabled) .button-arrow {
+    transform: translateX(5px);
+}
+
+.privacy-text {
+    margin-top: 16px;
+
+    font-size: 11px;
+    text-align: center;
+
+    color: var(--text-secondary);
+}
+
+/* Acessibilidade pelo teclado */
+
+button:focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   MENSAGENS DE ERRO
+   ========================================== */
+
+.error-message {
+    margin-bottom: 15px;
+    padding: 12px;
+
+    color: var(--error);
+
+    background: rgba(255, 82, 82, 0.08);
+
+    border: 1px solid rgba(255, 82, 82, 0.2);
+    border-radius: 8px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ==========================================
+   TELA DE SUCESSO
+   ========================================== */
+
+.success-card {
+    padding: 65px 35px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 90px;
+    height: 90px;
+
+    margin: 0 auto 28px;
+
+    color: var(--primary-light);
+    background: rgba(25, 130, 228, 0.1);
+
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+
+    font-size: 48px;
+
+    box-shadow:
+            0 0 25px rgba(25, 130, 228, 0.4),
+            inset 0 0 20px rgba(25, 130, 228, 0.1);
+
+    animation: successEntrance 0.6s ease-out;
+}
+
+@keyframes successEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    65% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.success-logo {
+    width: 180px;
+    max-width: 80%;
+    height: auto;
+
+    margin-top: 40px;
+    opacity: 0.8;
+}
+
+/* Partículas simulando pixels de LED */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+
+    width: 6px;
+    height: 6px;
+
+    background: var(--primary-light);
+    border-radius: 1px;
+
+    box-shadow: 0 0 10px var(--primary);
+
+    animation: particleBurst 1.5s ease-out forwards;
+}
+
+@keyframes particleBurst {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(var(--x), var(--y))
+        scale(0.2);
+    }
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+
+footer {
+    margin-top: 25px;
+
+    font-size: 11px;
+    letter-spacing: 0.5px;
+
+    color: #747b87;
+    text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .feedback-card,
+    .success-card {
+        padding: 27px 22px;
+        border-radius: 20px;
+    }
+
+    .background-logo {
+        background-size: 140%;
+    }
+
+    .logo {
+        width: 190px;
+        margin-bottom: 22px;
+    }
+
+    .header h1,
+    .success-card h1 {
+        font-size: 23px;
+    }
+
+    .header p {
+        font-size: 13px;
+    }
+
+    .stars {
+        gap: 5px;
+    }
+
+    .star {
+        font-size: 37px;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    .success-card {
+        padding: 50px 25px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .feedback-card {
+        padding: 24px 16px;
+    }
+
+    .stars {
+        gap: 0;
+    }
+
+    .star {
+        font-size: 32px;
+        padding: 3px;
+    }
+}
+
+/* Respeitar a preferência por menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .particle {
+        display: none;
+    }
+}
